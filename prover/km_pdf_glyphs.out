@@ -1,0 +1,41 @@
+# command: python -I km_pdf_glyphs.py <local copy of https://ajc.maths.uq.edu.au/pdf/68/ajc_v68_p186.pdf>
+# date: 2026-11-27T15:06:44Z; script sha256: 9fa8d8cb2b1609b17cf81edb7adff6a6ce1a4f2e0a697d3733545bfd4381c437
+pdf sha256: bd3b9722a9089612aa0910418a24c683e398c811dc53004a9fecb8846275d257
+matches the audited file: True
+python: 3.12.10
+pdf pages: 16 (journal pages 186..201)
+
+fonts and their capital-Greek / relation glyphs (from the embedded font programs):
+   ZKMYMT+CMR12       [(0, 'Gamma')]
+   GWMBVY+CMMI12      [(60, 'less'), (62, 'greater')]
+   APUZFZ+MSAM10      [(54, 'lessorequalslant'), (62, 'greaterorequalslant')]
+  ok    no font in the PDF contains a glyph named Phi
+  ok    a font in the PDF contains the glyph Gamma
+  ok    no font contains lessequal/greaterequal: every <=, >= is a MSAM10 slanted sign
+  ok    MSAM10 encoding is exactly {54: lessorequalslant, 62: greaterorequalslant}
+journal page 186 (pdf page 1): 0 lines with a relation sign or GAMMA
+journal page 187 (pdf page 2): 4 lines with a relation sign or GAMMA
+journal page 193 (pdf page 8): 4 lines with a relation sign or GAMMA
+journal page 196 (pdf page 11): 8 lines with a relation sign or GAMMA
+journal page 197 (pdf page 12): 7 lines with a relation sign or GAMMA
+
+assertions (whitespace removed before matching):
+  ok    Def. 5.1, range of n: b + 2 <= n <= 2b + 1
+  ok    Def. 5.1, j and range of i: n = b + 1 + j, j <= i <= b
+  ok    Def. 5.1 (i), range of k: b + j - i <= k <= b
+  ok    observation after Def. 5.1, count of symbols: i + k + 2 >= b + j + 2
+  ok    Def. 5.1 (i): the array in clause (i) is printed as X; the rows in question contain the set T
+  ok    Def. 5.1 (ii): last column of X, 2 symbols, from [n] minus T
+  ok    the set of isotopes of bad arrays is named GAMMA with subscript b
+  ok    remark after Conj. 5.3, range: n >= 2b + 2
+  ok    Conj. 5.3: hypothesis is membership of A in PLS(2,b;n), no condition on b, n; the assertion is an equivalence with non-completability
+  ok    Conj. 5.3 ends with membership of A in GAMMA_b
+  ok    Section 5: the title has b >= 3 and the first paragraph has b >= 2
+  ok    Section 4 names the set of isotopes of Y and Z GAMMA (no subscript)
+  ok    p. 187: PLS(2,2;n) with n >= 6
+  ok    p. 186: PLS(a,b;n) = first a rows and first b columns filled
+  ok    p. 187: an isotopism permutes rows, columns (and symbols)
+
+failed checks: 0
+PASS
+# exit code: 0

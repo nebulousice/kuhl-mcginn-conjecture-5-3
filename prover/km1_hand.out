@@ -1,0 +1,135 @@
+# command: python km1_hand.py   (in targets/kuhl-mcginn-pls/prover)
+# date: 2026-11-27T15:07:52Z
+km1_hand.py sha256: 6ff459f9a32880e136eb03202522917d5471446463bd5be0fe57e4ee92a5987c
+python: 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+
+S1. membership
+  ok    W is in PLS(2,3;6)
+  ok    V is in PLS(2,4;7)
+     E(W) = {3: [1, 4, 5], 4: [1, 2, 3], 5: [2, 5, 6], 6: [3, 4, 6]}
+     D(W) = {4: [2, 4], 5: [3, 5], 6: [1, 6]}
+     E(V) = {3: [1, 4, 5, 6], 4: [1, 2, 3, 4], 5: [1, 2, 5, 7], 6: [3, 5, 6, 7], 7: [2, 4, 6, 7]}
+     D(V) = {5: [2, 5], 6: [4, 6], 7: [1, 7]}
+  ok    row sets of W as in the proof
+  ok    column pairs of W as in the proof
+  ok    row sets of V as in the proof
+  ok    column pairs of V as in the proof
+
+S2. row tables and forced chains
+     W row 3: ['362', '623']
+     W row 4: ['564', '645']
+     W row 5: ['143', '314']
+     W row 6: ['125', '512']
+  ok    W: Table 1 of the proof (two fillings per row)
+  ok    W case 1 (row 3 = 362): column 4 forces row 5 = 143, row 6 = 512, row 4 = 645
+  ok    W case 1: column 5 reads 6, 4, 4, 1 in rows 3-6 (4 twice, rows 4 and 5)
+  ok    W case 2 (row 3 = 623): column 4 forces row 4 = 564, row 6 = 125, row 5 = 314
+  ok    W case 2: column 5 reads 2, 6, 1, 2 in rows 3-6 (2 twice, rows 3 and 6)
+     V row 3: ['372', '723', '732']
+     V row 4: ['675', '756']
+     V row 5: ['436', '634']
+     V row 6: ['124', '412']
+     V row 7: ['135', '153', '315']
+  ok    V: Table 2 of the proof
+  ok    V: row 5 has symbol 3 in column 6 in both fillings
+  ok    V: hence row 3 is 372 or 723 and row 7 is 153 or 315
+  ok    V case A (row 3 = 372): column 6 forces row 4 = 756, row 7 = 315, row 6 = 124
+  ok    V case A: column 5 has 3 in rows 3 and 7
+  ok    V case B (row 3 = 723): column 6 forces row 6 = 412, row 7 = 153, row 4 = 675
+  ok    V case B: column 7 has 3 in rows 3 and 7
+
+S3. completions by cell-by-cell backtracking (third method)
+  ok    W has 0 completions
+  ok    V has 0 completions
+  ok    W: unpruned enumeration of all 1296 fillings (every ordering of each row's 3 missing symbols): 0 Latin
+  ok    V: unpruned enumeration of all 7776 fillings (every ordering of each row's 3 missing symbols): 0 Latin
+  ok    positive control (cyclic square, the Lean Control array) has a completion
+
+S4. incidences and mu
+     W: rows containing each symbol: {1: [3, 4], 2: [4, 5], 3: [4, 6], 4: [3, 6], 5: [3, 5], 6: [5, 6]}
+     W: pairwise intersections: {(3, 4): [1], (3, 5): [5], (3, 6): [4], (4, 5): [2], (4, 6): [3], (5, 6): [6]}
+  ok    W: every symbol lies in exactly two of the rows 3-6, as tabulated
+  ok    W: any two row sets share exactly one symbol
+  ok    mu(W) = 4 < n - 1 = 5
+     V: rows containing each symbol: {1: [3, 4, 5], 2: [4, 5, 7], 3: [4, 6], 4: [3, 4, 7], 5: [3, 5, 6], 6: [3, 6, 7], 7: [5, 6, 7]}
+     V: pairwise intersections: {(3, 4): [1, 4], (3, 5): [1, 5], (3, 6): [5, 6], (3, 7): [4, 6], (4, 5): [1, 2], (4, 6): [3], (4, 7): [2, 4], (5, 6): [5, 7], (5, 7): [2, 7], (6, 7): [6, 7]}
+  ok    V: incidence table as in the proof
+  ok    V: any two row sets share at most two symbols
+  ok    V: no symbol lies in four rows; the six 3-row symbols lie in six different triples
+  ok    mu(V) = 5 < n - 1 = 6
+
+S5. Lemma 1 by brute force: (alpha x beta) keeps the filled-cell set of PLS(2,b;n)
+     iff alpha keeps {1,2} and beta keeps {1..b}
+  ok    n=3 b=1: 4 shape-preserving pairs = 2!(n-2)! b!(n-b)! = 4, all of the stated form
+  ok    n=3 b=2: 4 shape-preserving pairs = 2!(n-2)! b!(n-b)! = 4, all of the stated form
+  ok    n=4 b=1: 24 shape-preserving pairs = 2!(n-2)! b!(n-b)! = 24, all of the stated form
+  ok    n=4 b=2: 16 shape-preserving pairs = 2!(n-2)! b!(n-b)! = 16, all of the stated form
+  ok    n=4 b=3: 24 shape-preserving pairs = 2!(n-2)! b!(n-b)! = 24, all of the stated form
+  ok    n=5 b=1: 288 shape-preserving pairs = 2!(n-2)! b!(n-b)! = 288, all of the stated form
+  ok    n=5 b=2: 144 shape-preserving pairs = 2!(n-2)! b!(n-b)! = 144, all of the stated form
+  ok    n=5 b=3: 144 shape-preserving pairs = 2!(n-2)! b!(n-b)! = 144, all of the stated form
+  ok    n=5 b=4: 288 shape-preserving pairs = 2!(n-2)! b!(n-b)! = 288, all of the stated form
+  ok    n=6 b=1: 5760 shape-preserving pairs = 2!(n-2)! b!(n-b)! = 5760, all of the stated form
+  ok    n=6 b=2: 2304 shape-preserving pairs = 2!(n-2)! b!(n-b)! = 2304, all of the stated form
+  ok    n=6 b=3: 1728 shape-preserving pairs = 2!(n-2)! b!(n-b)! = 1728, all of the stated form
+  ok    n=6 b=4: 2304 shape-preserving pairs = 2!(n-2)! b!(n-b)! = 2304, all of the stated form
+  ok    n=6 b=5: 5760 shape-preserving pairs = 2!(n-2)! b!(n-b)! = 5760, all of the stated form
+
+S6. Def. 5.1 literally on isotopes
+  ok    W: of all 720^2 = 518400 pairs (alpha, beta), 1728 give an array of the shape PLS(2,3;6); 0 of them are bad arrays
+  ok    W: no symbol permutation of W itself is a bad array (720 tested)
+  ok    V: all 34560 shape-preserving pairs (alpha, beta) tested; 0 bad arrays
+  ok    criterion of Lemma 3 is false for W and for V
+
+S7. smallest case b = 2 (paper: Gamma_2 = isotopes of Y and Z; Theorem 4.1)
+  ok    Y is in PLS(2,2;4)
+  ok    n=4: 26 squares with first row 1..n; non-completable = criterion of Lemma 3 = isotopes of Y: 4 squares
+  ok    n=4: Corollary 3a, every square meeting the criterion has mu >= n - 1 = 3 (values of mu: [3])
+  ok    Z is in PLS(2,2;5)
+  ok    n=5: 924 squares with first row 1..n; non-completable = criterion of Lemma 3 = isotopes of Z: 36 squares
+  ok    n=5: Corollary 3a, every square meeting the criterion has mu >= n - 1 = 4 (values of mu: [4])
+  ok    n=6: all 81624 squares of PLS(2,2;6) with first row 1..6 are completable (Gamma_2 has no member of order 6)
+
+S8. the paper's Example 5.2
+  ok    first array (order 5) is a bad array exactly as printed
+  ok    second array (order 9) is in PLS(2,4;9) and is not a bad array as printed (the paper presents it as an isotope of one)
+  ok    after swapping columns 5 and 9 it is a bad array
+  ok    criterion of Lemma 3 holds for both
+  ok    first array has 0 completions
+
+S9. conjugates: fill profile (sorted numbers of filled cells per row / per column)
+     W (r,c,s): rows [3, 3, 3, 3, 6, 6] columns [2, 2, 2, 6, 6, 6]
+     W (c,r,s): rows [2, 2, 2, 6, 6, 6] columns [3, 3, 3, 3, 6, 6]
+     W (s,c,r): rows [4, 4, 4, 4, 4, 4] columns [2, 2, 2, 6, 6, 6]
+     W (r,s,c): rows [3, 3, 3, 3, 6, 6] columns [4, 4, 4, 4, 4, 4]
+     W (c,s,r): rows [2, 2, 2, 6, 6, 6] columns [4, 4, 4, 4, 4, 4]
+     W (s,r,c): rows [4, 4, 4, 4, 4, 4] columns [3, 3, 3, 3, 6, 6]
+  ok    W: only the identity conjugate has the fill profile of PLS(2,3;6)
+     V (r,c,s): rows [4, 4, 4, 4, 4, 7, 7] columns [2, 2, 2, 7, 7, 7, 7]
+     V (c,r,s): rows [2, 2, 2, 7, 7, 7, 7] columns [4, 4, 4, 4, 4, 7, 7]
+     V (s,c,r): rows [4, 5, 5, 5, 5, 5, 5] columns [2, 2, 2, 7, 7, 7, 7]
+     V (r,s,c): rows [4, 4, 4, 4, 4, 7, 7] columns [4, 5, 5, 5, 5, 5, 5]
+     V (c,s,r): rows [2, 2, 2, 7, 7, 7, 7] columns [4, 5, 5, 5, 5, 5, 5]
+     V (s,r,c): rows [4, 5, 5, 5, 5, 5, 5] columns [4, 4, 4, 4, 4, 7, 7]
+  ok    V: only the identity conjugate has the fill profile of PLS(2,4;7)
+
+S10. single columns
+  ok    W column 4 can be filled on its own, e.g. rows 3..6 get (3, 6, 1, 5)
+  ok    W column 5 can be filled on its own, e.g. rows 3..6 get (2, 6, 4, 1)
+  ok    W column 6 can be filled on its own, e.g. rows 3..6 get (2, 4, 3, 5)
+  ok    V column 5 can be filled on its own, e.g. rows 3..7 get (3, 7, 6, 4, 1)
+  ok    V column 6 can be filled on its own, e.g. rows 3..7 get (2, 7, 3, 1, 5)
+  ok    V column 7 can be filled on its own, e.g. rows 3..7 get (2, 5, 6, 4, 3)
+
+S11. counts over PLS(2,3;n) with first row 1..n (third enumeration; results cached by the
+     sorted row sets and sorted column pairs, which determine both properties)
+  ok    n=5: squares 1680, non-completable 432, in Gamma_3 432, non-completable and not in Gamma_3 0 (classes 55)
+  ok    n=5: Corollary 3a, every class in Gamma_3 has mu >= n - 1 = 4 (values of mu: [4])
+     n=5: values of mu over the non-completable classes outside Gamma_3: []
+  ok    n=6: squares 501888, non-completable 12672, in Gamma_3 10368, non-completable and not in Gamma_3 2304 (classes 2659)
+  ok    n=6: Corollary 3a, every class in Gamma_3 has mu >= n - 1 = 5 (values of mu: [5])
+     n=6: values of mu over the non-completable classes outside Gamma_3: [4]
+
+failed checks: 0
+PASS
+# exit code: 0

@@ -1,0 +1,65 @@
+# run_cert.sh: fresh clone of /c/Users/<user>/AppData/Local/Temp/claude/3585629b1257959c/81d0dd50-cccb-4297-a7a6-f3708ab70b70/scratchpad/clean-rerun/repo at commit 70779de2d39ef315946e1282375d7046800aaa5a (clone dir /c/Users/<user>/AppData/Local/Temp/claude/3585629b1257959c/81d0dd50-cccb-4297-a7a6-f3708ab70b70/scratchpad/clean-rerun/km1_fresh_68363)
+# cert scripts used: KM-1.py=committed; KM-1_x.js=committed; (working-tree copies are hashed in the output below)
+# date: 2026-11-27T15:53:11Z
+# command: (cd <clone>/targets/kuhl-mcginn-pls/cert && node KM-1_x.js)
+# python: Python 3.12.10; node: v24.20.0; git: git version 2.56.1.windows.1
+# os: MINGW64_NT-10.0-26200 <host> 3.6.10-5a1665c8.x86_64 2026-09-28 10:40 UTC x86_64 Msys
+KM-1 cross-check (Node.js, column matchings + literal Def. 5.1)
+command : node C:\Users\<user>\AppData\Local\Temp\claude\3585629b1257959c\81d0dd50-cccb-4297-a7a6-f3708ab70b70\scratchpad\clean-rerun\km1_fresh_68363\targets\kuhl-mcginn-pls\cert\KM-1_x.js
+date    : 2026-11-27T15:53:12.701Z
+commit  : 70779de2d39ef315946e1282375d7046800aaa5a
+script sha256: f01cb9788d1cdf3d4d776f0d9b5d5388018c90049bd888a931e55707efe3469b
+node    : v24.20.0 (V8 13.6.233.17-node.53) on Windows_NT 10.0.26200
+libraries: Node core only (fs, crypto, os, child_process)
+
+0. sanity: the paper's own examples
+  ok    Example 5.2 (b=3,n=5): in PLS(2,3;5)
+  ok    Example 5.2 (b=3,n=5): in Gamma_3 (literal Def. 5.1 up to isotopy)
+  ok    Example 5.2 (b=3,n=5): not completable
+  ok    Example 5.2 (b=4,n=9): in PLS(2,4;9)
+  ok    Example 5.2 (b=4,n=9): in Gamma_4 (literal Def. 5.1 up to isotopy)
+  ok    Example 5.2 (b=4,n=9): not completable
+  ok    Section 4 Y (b=2,n=4): in PLS(2,2;4)
+  ok    Section 4 Y (b=2,n=4): in Gamma_2 (literal Def. 5.1 up to isotopy)
+  ok    Section 4 Y (b=2,n=4): not completable
+  ok    Section 4 Z (b=2,n=5): in PLS(2,2;5)
+  ok    Section 4 Z (b=2,n=5): in Gamma_2 (literal Def. 5.1 up to isotopy)
+  ok    Section 4 Z (b=2,n=5): not completable
+  ok    Example 5.2 (b=3,n=5) is itself a bad array (no isotopism needed)
+
+A. (b,n) = (3,6): the square W
+     1 2 3 4 5 6
+     6 5 4 2 3 1
+     4 1 5 . . .
+     2 3 1 . . .
+     5 6 2 . . .
+     3 4 6 . . .
+  ok    W is in PLS(2,3;6)
+  ok    number of completions of W (column matchings, exhaustive) = 0
+  ok    W is not in Gamma_3 (all 24 row orders x 3 last columns x all (i,k,T))
+
+B. (b,n) = (4,7): the square V
+     1 2 3 4 5 6 7
+     5 3 6 7 2 4 1
+     6 4 5 1 . . .
+     4 1 2 3 . . .
+     7 5 1 2 . . .
+     3 6 7 5 . . .
+     2 7 4 6 . . .
+  ok    V is in PLS(2,4;7)
+  ok    number of completions of V = 0
+  ok    V is not in Gamma_4 (all 120 row orders x 3 last columns x all (i,k,T))
+
+C. counts over PLS(2,3;n) with first row 1..n (columns-first enumeration, no caching)
+     n=5: squares 1680, non-completable 432, in Gamma_3 432, non-completable and not in Gamma_3 0  (0.026 s)
+  ok    n=5: no member of Gamma_3 is completable
+  ok    n=5: fast and array-building Gamma tests agree on 446 squares (all non-completable ones + every 97th)
+  ok    n=5 counts equal [1680,432,432,0]
+     n=6: squares 501888, non-completable 12672, in Gamma_3 10368, non-completable and not in Gamma_3 2304  (64.888 s)
+  ok    n=6: no member of Gamma_3 is completable
+  ok    n=6: fast and array-building Gamma tests agree on 17713 squares (all non-completable ones + every 97th)
+  ok    n=6 counts equal [501888,12672,10368,2304]
+
+failed checks: 0
+PASS
+# exit code: 0; wall time: 67 s

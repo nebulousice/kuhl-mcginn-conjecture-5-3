@@ -1,0 +1,19 @@
+# command: bash scripts/lean_check.sh KuhlMcGinn   (working tree /c/Users/<user>/Documents/research-pipeline, HEAD 81fc68dfd628280a2492250a0f4c530f25f77cef)
+# date: 2026-11-27T13:44:00Z
+# Main.lean sha256: 15adbddbf4775d77c6d76a8053fd12f3f6ed6ce32f73895e694d0e4c8e826e6c
+# generator: python targets/kuhl-mcginn-pls/cert/km1_lean_gen.py lean/Pipeline/KuhlMcGinn/Main.lean
+# toolchain: leanprover/lean4:v4.37.0-rc1; mathlib rev: "rev":"8ec7bd8e5f837ab7e335374928e18341c4e9f385"
+== lake build
+⚠ [6638/6639] Ran Pipeline:irArts
+Build completed successfully (6639 jobs).
+== sorry / admit scan
+== axioms
+'KuhlMcGinn.W.shape' depends on axioms: [propext, Classical.choice]
+'KuhlMcGinn.W.partial_latin' depends on axioms: [propext, Classical.choice]
+'KuhlMcGinn.W.not_completable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KuhlMcGinn.V.shape' depends on axioms: [propext, Classical.choice]
+'KuhlMcGinn.V.partial_latin' depends on axioms: [propext, Classical.choice]
+'KuhlMcGinn.V.not_completable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KuhlMcGinn.Control.completable' depends on axioms: [propext, Classical.choice]
+PASS lean_check KuhlMcGinn (Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release))
+# wall time: 283 s

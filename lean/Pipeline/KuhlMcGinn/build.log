@@ -1,0 +1,143 @@
+ℹ [1654/1716] Replayed Pipeline.HartRowley.Main
+info: Pipeline/HartRowley/Main.lean:155:0: 'HartRowley.relations_H3' depends on axioms: [propext, Classical.choice]
+info: Pipeline/HartRowley/Main.lean:156:0: 'HartRowley.table_ok' depends on axioms: [propext, Classical.choice]
+info: Pipeline/HartRowley/Main.lean:157:0: 'HartRowley.bfs_reaches_all' depends on axioms: [propext, Classical.choice]
+info: Pipeline/HartRowley/Main.lean:158:0: 'HartRowley.lenData_ok' depends on axioms: [propext, Classical.choice]
+info: Pipeline/HartRowley/Main.lean:159:0: 'HartRowley.involData_ok' depends on axioms: [propext, Classical.choice]
+info: Pipeline/HartRowley/Main.lean:160:0: 'HartRowley.witness_facts' depends on axioms: [propext, Classical.choice]
+info: Pipeline/HartRowley/Main.lean:161:0: 'HartRowley.h3_table' depends on axioms: [propext, Classical.choice]
+info: Pipeline/HartRowley/Main.lean:162:0: 'HartRowley.h3_counterexample' depends on axioms: [propext, Classical.choice]
+⚠ [1750/1922] Replayed Pipeline.Smoke.Main
+warning: Pipeline\Smoke\Main.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Pipeline/Smoke/Main.lean:7:0: 'smoke' depends on axioms: [propext]
+⚠ [1751/1922] Ran Pipeline.Smoke.Main:irArts
+warning: Pipeline\Smoke\Main.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6611/6639] Replayed Pipeline.KuhlMcGinn.Main
+warning: Pipeline\KuhlMcGinn\Main.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Pipeline/KuhlMcGinn/Main.lean:269:0: 'KuhlMcGinn.W.shape' depends on axioms: [propext, Classical.choice]
+info: Pipeline/KuhlMcGinn/Main.lean:270:0: 'KuhlMcGinn.W.partial_latin' depends on axioms: [propext, Classical.choice]
+info: Pipeline/KuhlMcGinn/Main.lean:271:0: 'KuhlMcGinn.W.not_completable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pipeline/KuhlMcGinn/Main.lean:272:0: 'KuhlMcGinn.V.shape' depends on axioms: [propext, Classical.choice]
+info: Pipeline/KuhlMcGinn/Main.lean:273:0: 'KuhlMcGinn.V.partial_latin' depends on axioms: [propext, Classical.choice]
+info: Pipeline/KuhlMcGinn/Main.lean:274:0: 'KuhlMcGinn.V.not_completable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pipeline/KuhlMcGinn/Main.lean:275:0: 'KuhlMcGinn.Control.completable' depends on axioms: [propext, Classical.choice]
+⚠ [6612/6639] Ran Pipeline.KuhlMcGinn.Main:irArts
+warning: Pipeline\KuhlMcGinn\Main.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6635/6639] Replayed Pipeline.Ozawa.Main
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.Analysis.SpecialFunctions.BinaryEntropy` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.LinearAlgebra.Matrix.Notation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline/Ozawa/Main.lean:68:57: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rho, sig5, Matrix.mul_apply, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Pipeline/Ozawa/Main.lean:75:25: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rho, sig5, A5]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Pipeline/Ozawa/Main.lean:82:45: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rho, sig5, A5, Matrix.trace_fin_two, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Pipeline/Ozawa/Main.lean:82:63: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rho, sig5, A5, Matrix.trace_fin_two, Matrix.mul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Pipeline/Ozawa/Main.lean:113:57: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rho, sig7, Matrix.mul_apply, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Pipeline/Ozawa/Main.lean:120:25: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rho, sig7, A7]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Pipeline/Ozawa/Main.lean:127:45: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rho, sig7, A7, Matrix.trace_fin_two, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Pipeline/Ozawa/Main.lean:127:63: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rho, sig7, A7, Matrix.trace_fin_two, Matrix.mul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Pipeline/Ozawa/Main.lean:163:10: `Real.exp_nat_mul` has been deprecated: Use `Real.exp_natCast_mul` instead
+
+Hint: Replace the deprecated name:
+  R̵e̵a̵l̵.̵e̵x̵p̵_̵n̵a̵t̵_̵m̵u̵l̵e̲x̲p̲_̲n̲a̲t̲C̲a̲s̲t̲_̲m̲u̲l̲
+info: Pipeline/Ozawa/Main.lean:231:0: 'Pipeline.Ozawa.D5_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pipeline/Ozawa/Main.lean:232:0: 'Pipeline.Ozawa.W5_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pipeline/Ozawa/Main.lean:233:0: 'Pipeline.Ozawa.q5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pipeline/Ozawa/Main.lean:234:0: 'Pipeline.Ozawa.A5_eq_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pipeline/Ozawa/Main.lean:235:0: 'Pipeline.Ozawa.D7_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pipeline/Ozawa/Main.lean:236:0: 'Pipeline.Ozawa.W7_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pipeline/Ozawa/Main.lean:237:0: 'Pipeline.Ozawa.q7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pipeline/Ozawa/Main.lean:238:0: 'Pipeline.Ozawa.A7_eq_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pipeline/Ozawa/Main.lean:239:0: 'Pipeline.Ozawa.log_26_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pipeline/Ozawa/Main.lean:240:0: 'Pipeline.Ozawa.ozawa_m5_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pipeline/Ozawa/Main.lean:241:0: 'Pipeline.Ozawa.ozawa_m5_base2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pipeline/Ozawa/Main.lean:242:0: 'Pipeline.Ozawa.ozawa_m7_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Pipeline/Ozawa/Main.lean:243:0: 'Pipeline.Ozawa.ozawa_m7_base2' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6636/6639] Ran Pipeline.Ozawa.Main:irArts
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.Analysis.SpecialFunctions.BinaryEntropy` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.LinearAlgebra.Matrix.Notation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6637/6639] Replayed Pipeline
+warning: Pipeline.lean: imports `Mathlib.Data.Nat.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Smoke\Main.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Smoke\Main.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.Analysis.SpecialFunctions.BinaryEntropy` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.LinearAlgebra.Matrix.Notation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.Analysis.SpecialFunctions.BinaryEntropy` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.LinearAlgebra.Matrix.Notation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\KuhlMcGinn\Main.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\KuhlMcGinn\Main.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6638/6639] Ran Pipeline:irArts
+warning: Pipeline.lean: imports `Mathlib.Data.Nat.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Smoke\Main.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Smoke\Main.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.Analysis.SpecialFunctions.BinaryEntropy` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.LinearAlgebra.Matrix.Notation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.Analysis.SpecialFunctions.BinaryEntropy` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.LinearAlgebra.Matrix.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.LinearAlgebra.Matrix.Notation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\Ozawa\Main.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\KuhlMcGinn\Main.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Pipeline\KuhlMcGinn\Main.lean: imports `Mathlib.Data.Fintype.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (6639 jobs).

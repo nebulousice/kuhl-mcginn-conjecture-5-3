@@ -1,0 +1,7 @@
+'KuhlMcGinn.W.shape' depends on axioms: [propext, Classical.choice]
+'KuhlMcGinn.W.partial_latin' depends on axioms: [propext, Classical.choice]
+'KuhlMcGinn.W.not_completable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KuhlMcGinn.V.shape' depends on axioms: [propext, Classical.choice]
+'KuhlMcGinn.V.partial_latin' depends on axioms: [propext, Classical.choice]
+'KuhlMcGinn.V.not_completable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KuhlMcGinn.Control.completable' depends on axioms: [propext, Classical.choice]

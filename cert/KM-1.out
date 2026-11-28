@@ -1,0 +1,82 @@
+# run_cert.sh: fresh clone of /c/Users/<user>/AppData/Local/Temp/claude/3585629b1257959c/81d0dd50-cccb-4297-a7a6-f3708ab70b70/scratchpad/clean-rerun/repo at commit 70779de2d39ef315946e1282375d7046800aaa5a (clone dir /c/Users/<user>/AppData/Local/Temp/claude/3585629b1257959c/81d0dd50-cccb-4297-a7a6-f3708ab70b70/scratchpad/clean-rerun/km1_fresh_68363)
+# cert scripts used: KM-1.py=committed; KM-1_x.js=committed; (working-tree copies are hashed in the output below)
+# date: 2026-11-27T15:53:04Z
+# command: (cd <clone>/targets/kuhl-mcginn-pls/cert && python KM-1.py)
+# python: Python 3.12.10; node: v24.20.0; git: git version 2.56.1.windows.1
+# os: MINGW64_NT-10.0-26200 <host> 3.6.10-5a1665c8.x86_64 2026-09-28 10:40 UTC x86_64 Msys
+KM-1 primary certificate (Python, exact finite enumeration)
+command : python KM-1.py
+date    : 2026-11-27T15:53:05+00:00
+commit  : 70779de2d39ef315946e1282375d7046800aaa5a
+script sha256: 740f415875f0284f5594a3d637b217b10a2422ee180261e079b9893760f82537
+python  : 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)] on Windows-11-10.0.26200-SP0
+libraries: standard library only (itertools)
+
+A. (b,n) = (3,6): the square W of BRIEF section 6 L3
+     1 2 3 4 5 6
+     6 5 4 2 3 1
+     4 1 5 . . .
+     2 3 1 . . .
+     5 6 2 . . .
+     3 4 6 . . .
+  ok    W has the shape of PLS(2,3;6)
+  ok    W is a partial Latin square over [6]
+     row sets E_3..E_6 = [[1, 4, 5], [1, 2, 3], [2, 5, 6], [3, 4, 6]] ; column pairs D_4..D_6 = [[2, 4], [3, 5], [1, 6]]
+  ok    all 1296 candidate fillings (every ordering of each row's 3 missing symbols) checked: 0 are Latin
+  ok    row-wise DFS count of completions of W = 0
+     row 3: fillings of columns 4-6 avoiding the column pairs: [(3, 6, 2), (6, 2, 3)]
+     row 4: fillings of columns 4-6 avoiding the column pairs: [(5, 6, 4), (6, 4, 5)]
+     row 5: fillings of columns 4-6 avoiding the column pairs: [(1, 4, 3), (3, 1, 4)]
+     row 6: fillings of columns 4-6 avoiding the column pairs: [(1, 2, 5), (5, 1, 2)]
+  ok    each of rows 3-6 has exactly the two fillings stated in the brief
+     the 16 combinations and a repeated symbol in a column (certificate table):
+       362 564 143 125 -> column 4 repeats symbol 1
+       362 564 143 512 -> column 4 repeats symbol 5
+       362 564 314 125 -> column 4 repeats symbol 3
+       362 564 314 512 -> column 4 repeats symbol 3
+       362 645 143 125 -> column 4 repeats symbol 1
+       362 645 143 512 -> column 5 repeats symbol 4
+       362 645 314 125 -> column 4 repeats symbol 3
+       362 645 314 512 -> column 4 repeats symbol 3
+       623 564 143 125 -> column 4 repeats symbol 1
+       623 564 143 512 -> column 4 repeats symbol 5
+       623 564 314 125 -> column 5 repeats symbol 2
+       623 564 314 512 -> column 4 repeats symbol 5
+       623 645 143 125 -> column 4 repeats symbol 1
+       623 645 143 512 -> column 4 repeats symbol 6
+       623 645 314 125 -> column 4 repeats symbol 6
+       623 645 314 512 -> column 4 repeats symbol 6
+  ok    every one of the 16 combinations repeats a symbol in some column
+  ok    case row 3 = (3,6,2): column 4 forces rows 5,6,4 = 143, 512, 645; column 5 gets 4 twice
+  ok    case row 3 = (6,2,3): column 4 forces rows 4,6,5 = 564, 125, 314; column 5 gets 2 twice
+  ok    max over nonempty row sets K of |K| + |common symbols of K| = 4 (< n-1 = 5)
+  ok    row sets meet pairwise in exactly one symbol: [1, 1, 1, 1, 1, 1]
+  ok    W is not in Gamma_3 (no column c, rows K, symbols T as in Def. 5.1)
+  ok    each empty column of W can be filled on its own
+
+B. (b,n) = (4,7): the square V
+     1 2 3 4 5 6 7
+     5 3 6 7 2 4 1
+     6 4 5 1 . . .
+     4 1 2 3 . . .
+     7 5 1 2 . . .
+     3 6 7 5 . . .
+     2 7 4 6 . . .
+  ok    V has the shape of PLS(2,4;7)
+  ok    V is a partial Latin square over [7]
+     row sets E_3..E_7 = [[1, 4, 5, 6], [1, 2, 3, 4], [1, 2, 5, 7], [3, 5, 6, 7], [2, 4, 6, 7]] ; column pairs D_5..D_7 = [[2, 5], [4, 6], [1, 7]]
+  ok    row-wise DFS count of completions of V = 0 (all 6^5 = 7776 orderings covered)
+  ok    V is not in Gamma_4
+  ok    each empty column of V can be filled on its own
+
+C. counts over PLS(2,3;n) with first row 1..n
+     (results cached by the multisets of row sets and column pairs, which determine both
+      completability and Gamma_3 membership: both tests use only E_r and D_c)
+     n=5: squares 1680, rectangle classes 55, non-completable 432, in Gamma_3 432, non-completable and not in Gamma_3 0
+  ok    n=5 counts equal (1680, 432, 432, 0)
+     n=6: squares 501888, rectangle classes 2659, non-completable 12672, in Gamma_3 10368, non-completable and not in Gamma_3 2304
+  ok    n=6 counts equal (501888, 12672, 10368, 2304)
+
+failed checks: 0
+PASS
+# exit code: 0; wall time: 4 s

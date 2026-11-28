@@ -1,0 +1,599 @@
+\documentclass[11pt]{amsart}
+\usepackage{iftex}
+% Text font: Latin Modern. The ff/fi/fl ligatures are switched off so that
+% text extracted from the PDF is searchable. Compiles with pdfLaTeX, or with
+% XeLaTeX/Tectonic (which then use the OpenType Latin Modern fonts).
+\ifXeTeX
+  \usepackage[no-math]{fontspec}
+  \setmainfont{lmroman10}[Extension=.otf, UprightFont=*-regular,
+    BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic,
+    SmallCapsFont=lmromancaps10-regular, SmallCapsFeatures={Ligatures=TeX},
+    Ligatures={TeX,NoCommon}]
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \usepackage{microtype}
+  \DisableLigatures[f]{encoding=*}
+\fi
+\usepackage{amssymb,amsthm,array,booktabs}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{2em}
+\exhyphenpenalty=10000 % no line breaks after explicit hyphens (keeps dates whole)
+
+\DeclareMathOperator{\PLS}{PLS}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\cmd}[1]{\texttt{#1}}
+\newcommand{\repourl}{https://github.com/nebulousice/kuhl-mcginn-conjecture-5-3}
+
+% ---------------------------------------------------------------------
+% Zenodo DOI. Leave empty until the DOI is assigned; then insert it here,
+% for example \newcommand*{\zenodoDOI}{10.5281/zenodo.1234567}.
+% When the macro is empty, nothing is printed.
+\newcommand*{\zenodoDOI}{10.5281/zenodo.24614953}
+% ---------------------------------------------------------------------
+\newcommand*{\doiline}{\ifx\zenodoDOI\empty\else. DOI: \href{https://doi.org/\zenodoDOI}{\nolinkurl{\zenodoDOI}}\fi}
+
+\title[Kuhl--McGinn Conjecture 5.3 fails]{Kuhl--McGinn Conjecture~5.3 fails: two non-completable partial Latin squares that are not isotopic to bad arrays}
+\author{Sukhraj Sachdeva}
+\date{2026-11-28\doiline}
+\keywords{partial Latin square, completion, isotopism, counterexample}
+
+\begin{document}
+
+\begin{abstract}
+Kuhl and McGinn described a family of non-completable partial Latin squares with two full rows and \(b\) full columns, the bad arrays.
+Their Conjecture~5.3 states that a square of this shape cannot be completed if and only if it is isotopic to a bad array.
+We give two explicit squares, of order \(6\) with \(b=3\) and of order \(7\) with \(b=4\), that cannot be completed and are not isotopic to any bad array.
+So the ``only if'' half of the conjecture fails as stated.
+The weaker statement that every such square can be completed when \(n\ge 2b+2\) is not refuted.
+Non-isotopy rests on the fact that an isotopism between two squares of this shape maps the set of the two full rows onto itself and the set of the \(b\) full columns onto itself.
+Non-completability is formalized in Lean~4 with Mathlib; non-isotopy to bad arrays is proved by hand and checked by two independent programs, but not formalized.
+
+\smallskip\noindent
+Disclosure: Human researcher assisted by AI systems during search, proof drafting, and verification. Internally audited and computationally verified, externally unrefereed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+A row or column of an array is \emph{Latin} if no symbol occurs in it twice.
+A \emph{partial Latin square} of order \(n\) is an \(n\times n\) array in which every cell is empty or holds one symbol from \([n]=\{1,\dots,n\}\), and every row and column is Latin.
+A \emph{Latin square} is a partial Latin square with no empty cell.
+A partial Latin square \(P\) is \emph{completable} if some Latin square of the same order agrees with \(P\) on every filled cell of \(P\).
+Such a Latin square is a \emph{completion} of \(P\).
+
+Kuhl and McGinn \cite{KM} study the set \(\PLS(2,b;n)\) of partial Latin squares of order \(n\) whose first two rows and first \(b\) columns are full and whose other cells are empty.
+Two arrays are \emph{isotopic} if one is obtained from the other by permuting rows, permuting columns and renaming symbols.
+Isotopic arrays are completable or not together.
+Kuhl and McGinn define a family of non-completable members of \(\PLS(2,b;n)\), the \emph{bad arrays}, and write \(\Gamma_b\) for the set of members of \(\PLS(2,b;n)\) that are isotopic to a bad array (Definition~\ref{def:bad}).
+They conjecture that \(\Gamma_b\) contains every non-completable square of this shape (their Conjecture~5.3, restated as Conjecture~\ref{conj:KM} below).
+
+\subsection{The result}
+Consider the two arrays \(W\) (order \(6\)) and \(V\) (order \(7\)) below, where a dot is an empty cell:
+\begin{equation}\label{eq:WV}
+\begin{array}[t]{@{}c@{}}
+W\\[4pt]
+\begin{array}[t]{cccccc}
+1&2&3&4&5&6\\
+6&5&4&2&3&1\\
+4&1&5&\cdot&\cdot&\cdot\\
+2&3&1&\cdot&\cdot&\cdot\\
+5&6&2&\cdot&\cdot&\cdot\\
+3&4&6&\cdot&\cdot&\cdot
+\end{array}
+\end{array}
+\qquad\qquad
+\begin{array}[t]{@{}c@{}}
+V\\[4pt]
+\begin{array}[t]{ccccccc}
+1&2&3&4&5&6&7\\
+5&3&6&7&2&4&1\\
+6&4&5&1&\cdot&\cdot&\cdot\\
+4&1&2&3&\cdot&\cdot&\cdot\\
+7&5&1&2&\cdot&\cdot&\cdot\\
+3&6&7&5&\cdot&\cdot&\cdot\\
+2&7&4&6&\cdot&\cdot&\cdot
+\end{array}
+\end{array}
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+With the definitions of Section~\ref{sec:defs}:
+\begin{enumerate}
+\item \(W\in\PLS(2,3;6)\) and \(V\in\PLS(2,4;7)\);
+\item neither \(W\) nor \(V\) is completable;
+\item \(W\notin\Gamma_3\) and \(V\notin\Gamma_4\): no isotopism maps a bad array to \(W\) or to \(V\).
+\end{enumerate}
+Consequently, the ``only if'' half of Conjecture~\ref{conj:KM} (a non-completable member of \(\PLS(2,b;n)\) lies in \(\Gamma_b\)) is false for \((b,n)=(3,6)\) and for \((b,n)=(4,7)\).
+\end{theorem}
+
+\subsection{What is not claimed}
+Bad arrays exist only for \(b+2\le n\le 2b+1\) (Definition~\ref{def:bad}).
+So Conjecture~\ref{conj:KM} implies the \emph{weak form}: every member of \(\PLS(2,b;n)\) is completable when \(n\ge 2b+2\).
+Kuhl and McGinn note this right after the conjecture \cite[p.~197]{KM}.
+\textbf{Theorem~\ref{thm:main} does not refute the weak form.}
+Our squares have orders \(6\) and \(7\), while the weak form concerns \(n\ge 8\) for \(b=3\) and \(n\ge 10\) for \(b=4\).
+The weak form is the version restated in all later sources we found: Conjecture~1.1 of Casselgren and G\"oransson \cite{CG} (\(b=3\), \(n\ge8\)), G\"oransson's thesis \cite{Gor}, and the conjecture on slide~65 of Kuhl's 2017 talk \cite{Kslides}.
+The ``if'' half of Conjecture~\ref{conj:KM} is true (Proposition~\ref{prop:ifhalf}), and so is the case \(b=2\) (see below).
+Nothing is claimed for other pairs \((b,n)\), or about what the authors knew.
+
+\subsection{Prior work and credit}
+The conjecture, the family of bad arrays and the proof that bad arrays cannot be completed are due to Kuhl and McGinn \cite{KM}.
+For \(b=2\), Buchanan's thesis \cite{Buc} and Adams, Bryant and Buchanan \cite{ABB} established that every such square of order at least \(6\) is completable; Kuhl and McGinn later gave the full classification \cite[Theorem~4.1]{KM}, including the non-completable cases of orders \(4\) and \(5\), with a shorter proof that uses no computer search \cite[p.~187]{KM}.
+For \(b=3\), Casselgren and G\"oransson \cite{CG,CGj} prove the weak form when the \(2\times3\) corner holds three distinct symbols, check all of \(\PLS(2,3;8)\) by computer (see also \cite{Gor}), and reduce the remaining cases to eight families.
+The small non-completable examples printed in \cite{CG} and \cite{Gor} lie in \(\Gamma_3\).
+A literature search on 2026-11-27 found no source that reports a counterexample to Conjecture~\ref{conj:KM} or corrects the family of bad arrays.
+This records what was searched, not a priority claim; the squares are small and easy to find by computer.
+
+\subsection{How the claims are supported}\label{sec:support}
+\begin{itemize}
+\item \emph{By hand.} Every step of the proof of Theorem~\ref{thm:main} is proved in writing in this paper (Sections~\ref{sec:iso} and~\ref{sec:squares}).
+\item \emph{By computer.} Every computational statement used in the proof is checked by two independently written exact programs, one in Python and one in Node.js, whose outputs are archived (Section~\ref{sec:computer}).
+\item \emph{In Lean.} Parts~(1) and~(2) of Theorem~\ref{thm:main} are formalized in Lean~4 with Mathlib \cite{Lean4,Mathlib} (Section~\ref{sec:computer}). Part~(3) is not formalized.
+\end{itemize}
+All files are in the accompanying repository \cite{repo}:
+\begin{center}
+\url{\repourl}
+\end{center}
+
+\section{Definitions and the conjecture}\label{sec:defs}
+
+Definitions~\ref{def:pls}, \ref{def:iso} and~\ref{def:bad} restate those of Kuhl and McGinn \cite{KM} in our own words; page numbers refer to \cite{KM}.
+Our Definition~\ref{def:bad} and Conjecture~\ref{conj:KM} are their Definition~5.1 and Conjecture~5.3.
+Rows and columns are numbered from the top and from the left, starting at~\(1\).
+
+\begin{definition}[{\cite[p.~186]{KM}}]\label{def:pls}
+A partial Latin square of order \(n\) is identified with its set of triples \((r,c,s)\), meaning that cell \((r,c)\) holds symbol \(s\).
+For \(0\le a,b\le n\), the set \(\PLS(a,b;n)\) consists of the partial Latin squares of order \(n\) in which every cell of the first \(a\) rows and every cell of the first \(b\) columns is filled, and every other cell is empty.
+\end{definition}
+
+\begin{definition}[{\cite[p.~187]{KM}}]\label{def:iso}
+Let \(\alpha,\beta,\gamma\) be permutations of \([n]\) and \(\theta=(\alpha,\beta,\gamma)\).
+For a partial Latin square \(P\) of order \(n\), put
+\[
+\theta(P)=\{(\alpha(r),\beta(c),\gamma(s))\mid (r,c,s)\in P\}.
+\]
+The map \(\theta\) is an \emph{isotopism}, and \(P\) and \(\theta(P)\) are \emph{isotopic}.
+\end{definition}
+
+An isotopism maps Latin squares to Latin squares, so \(P\) is completable if and only if \(\theta(P)\) is.
+(If the source means the inverse permutations in Definition~\ref{def:iso}, the set of arrays isotopic to \(P\) is the same.)
+The source also defines \emph{conjugates}: a conjugate of \(P\) is obtained by applying one fixed permutation of the three coordinates to every triple of \(P\).
+Conjugates are not isotopisms in the source's terminology.
+
+\begin{definition}\label{def:EsDs}
+For \(A\in\PLS(2,b;n)\), a row \(r\ge3\) and a column \(c\ge b+1\), let \(E_r(A)\) be the set of symbols in row \(r\), and \(D_c(A)\) the set of symbols in column \(c\).
+Row \(r\) is filled exactly in columns \(1,\dots,b\), so \(\abs{E_r(A)}=b\).
+Column \(c\) is filled exactly in rows \(1\) and \(2\), so \(\abs{D_c(A)}=2\).
+We call \(E_r(A)\) a \emph{row set} and \(D_c(A)\) a \emph{column pair}.
+\end{definition}
+
+\begin{definition}[{\cite[Definition~5.1, pp.~196--197]{KM}}]\label{def:bad}
+Let \(A\in\PLS(2,b;n)\) with \(b+2\le n\le 2b+1\), and put \(j=n-b-1\), so that \(1\le j\le b\).
+The array \(A\) is a \emph{bad array} if there are integers \(i\) and \(k\) with
+\begin{equation}\label{eq:ik}
+j\le i\le b,\qquad b+j-i\le k\le b,
+\end{equation}
+and a set \(T\subset[n]\) of \(i\) symbols, such that
+\begin{enumerate}
+\item[(i)] each of the last \(k\) rows of \(A\) contains every symbol of \(T\), and
+\item[(ii)] the two symbols of the last column of \(A\) lie outside \(T\).
+\end{enumerate}
+For given \(b\) and \(n\), the set \(\Gamma_b\) consists of all arrays in \(\PLS(2,b;n)\) that are isotopic to a bad array \cite[p.~197]{KM}.
+In particular \(\Gamma_b=\emptyset\) when \(n\notin[b+2,2b+1]\), because then no bad array of order \(n\) exists.
+\end{definition}
+
+\begin{conjecture}[{Kuhl and McGinn \cite[Conjecture~5.3]{KM}}]\label{conj:KM}
+Let \(A\in\PLS(2,b;n)\).
+``Then \(A\) cannot be completed if and only if \(A\in\Gamma_b\).''
+\end{conjecture}
+
+The second sentence is quoted verbatim from \cite[p.~197]{KM}.
+The \emph{``if'' half} says that members of \(\Gamma_b\) are non-completable; the \emph{``only if'' half} is the converse.
+
+\begin{remark}[Reading of the source]\label{rem:reading}
+Four points of the source need a decision.
+\begin{enumerate}
+\item Clauses (i) and (ii) of the source speak of an array named \(X\); we read \(X=A\). The source uses \(X\) as the generic name of a member of \(\PLS(a,b;n)\) on p.~187 and for the array just called \(A\) on p.~197, and its argument after the definition speaks of the last column of \(A\).
+\item We read the integers \(i\), \(k\) and the set \(T\) as existentially quantified, as stated above.
+\item \(\Gamma_b\) contains isotopes only, not conjugates, because the source names isotopisms only. Remark~\ref{rem:conj} shows that conjugates would not change Theorem~\ref{thm:main}.
+\item The conjecture is read for every \(b\ge2\), as the opening of Section~5 of the source states, and every \(n\).
+\end{enumerate}
+The text layer of the PDF of \cite{KM} drops the signs \(\le\) and \(\ge\).
+We read every inequality in \eqref{eq:ik} from the glyph names in the PDF's embedded fonts, and we read the name of the set as \(\Gamma_b\) in the same way (Section~\ref{sec:computer}).
+The proof of part~(3) of Theorem~\ref{thm:main} uses only clause~(i) and the inequalities \(i\le b\) and \(b+j-i\le k\le b\).
+It does not use clause~(ii) or the inequality \(j\le i\).
+\end{remark}
+
+As a check of this reading, two separate programs confirm that the order-\(5\) array of \cite[Example~5.2]{KM} is a bad array as printed, and that the order-\(9\) array there is isotopic to a bad array.
+For \(b=2\), a single-program exhaustive run at orders \(4\), \(5\) and \(6\) finds that the non-completable squares are exactly the isotopes of bad arrays, as \cite[Theorem~4.1]{KM} states (Section~\ref{sec:computer}).
+
+\section{Isotopisms between squares of this shape}\label{sec:iso}
+
+This section shows that an isotopism between two members of \(\PLS(2,b;n)\) maps the set of the two full rows onto itself and the set of the \(b\) full columns onto itself.
+It may exchange the two full rows and permute the full columns among themselves; it need not fix any of them.
+It follows that membership in \(\Gamma_b\) is decided by the row sets together with the column pair of one empty column (Lemma~\ref{lem:crit}).
+Dropping the column condition gives a necessary condition that uses the row sets alone, the inequality \(\mu(A)\ge n-1\) (Corollary~\ref{cor:mu}).
+This is an obstruction to membership in \(\Gamma_b\), not a criterion for it.
+Throughout this section \(n\ge3\) and \(1\le b\le n-1\).
+
+\begin{lemma}\label{lem:rigid}
+Let \(B\in\PLS(2,b;n)\) and let \(\theta=(\alpha,\beta,\gamma)\) be an isotopism with \(\theta(B)\in\PLS(2,b;n)\).
+Then \(\alpha\) maps the set \(\{1,2\}\) onto itself and \(\beta\) maps the set \([b]\) onto itself.
+Hence \(\alpha\) permutes the rows \(3,\dots,n\) among themselves and \(\beta\) permutes the columns \(b+1,\dots,n\) among themselves.
+\end{lemma}
+
+\begin{proof}
+The proof counts filled cells.
+Every member of \(\PLS(2,b;n)\) has the same set of filled cells,
+\[
+F=\{(r,c)\mid r\le 2\text{ or }c\le b\}.
+\]
+In \(F\), rows \(1\) and \(2\) have \(n\) cells and every other row has \(b<n\) cells.
+The filled cells of \(\theta(B)\) are the cells \((\alpha(r),\beta(c))\) with \((r,c)\in F\).
+So row \(\alpha(r)\) of \(\theta(B)\) has as many filled cells as row \(r\) of \(B\).
+Since the filled cells of \(\theta(B)\) also form \(F\), the permutation \(\alpha\) maps the two rows with \(n\) filled cells onto themselves.
+In the same way, columns \(1,\dots,b\) of \(F\) have \(n\) cells and every other column has \(2<n\) cells, so \(\beta\) maps \([b]\) onto itself.
+\end{proof}
+
+\begin{lemma}\label{lem:carry}
+In the situation of Lemma~\ref{lem:rigid}, write \(A=\theta(B)\).
+Then for every row \(r\ge3\) and every column \(c\ge b+1\),
+\[
+E_{\alpha(r)}(A)=\gamma\bigl(E_r(B)\bigr),\qquad D_{\beta(c)}(A)=\gamma\bigl(D_c(B)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:rigid}, \(\alpha(r)\ge3\) and \(\beta(c)\ge b+1\), so both sides are defined.
+The triples of \(A\) in row \(\alpha(r)\) are the triples \((\alpha(r),\beta(c'),\gamma(s))\) with \((r,c',s)\in B\).
+So their symbols are the images \(\gamma(s)\) of the symbols \(s\) in row \(r\) of \(B\).
+The statement for columns is the same with rows and columns exchanged.
+\end{proof}
+
+\begin{lemma}\label{lem:crit}
+Let \(b+2\le n\le 2b+1\), \(j=n-b-1\) and \(A\in\PLS(2,b;n)\).
+Then \(A\in\Gamma_b\) if and only if there are a column \(c\ge b+1\), a set \(K\subseteq\{3,\dots,n\}\) of rows and a set \(T\subseteq[n]\) of symbols such that
+\begin{equation}\label{eq:crit}
+\begin{gathered}
+T\subseteq E_r(A)\ \text{for all } r\in K,\qquad T\cap D_c(A)=\emptyset,\\
+j\le\abs{T}\le b,\qquad b+j-\abs{T}\le\abs{K}\le b.
+\end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first restate badness in terms of row sets and column pairs, and then transport it along an isotopism with Lemmas~\ref{lem:rigid} and~\ref{lem:carry}.
+An array \(B\in\PLS(2,b;n)\) is bad if and only if there are integers \(i,k\) satisfying \eqref{eq:ik} and a set \(T_B\) with \(\abs{T_B}=i\), \(T_B\subseteq E_r(B)\) for \(r=n-k+1,\dots,n\), and \(T_B\cap D_n(B)=\emptyset\).
+Here the rows \(n-k+1,\dots,n\) are at least \(3\) because \(k\le b\le n-2\), so clause~(i) for such a row \(r\) is exactly the inclusion \(T_B\subseteq E_r(B)\).
+
+Suppose first that \(A=\theta(B)\) with \(B\) bad, with data \(i,k,T_B\), and \(\theta=(\alpha,\beta,\gamma)\).
+Put \(K=\alpha(\{n-k+1,\dots,n\})\), \(T=\gamma(T_B)\) and \(c=\beta(n)\).
+By Lemma~\ref{lem:rigid}, \(K\) consists of rows at least \(3\), and \(c\ge b+1\).
+By Lemma~\ref{lem:carry}, \(T\subseteq E_r(A)\) for every \(r\in K\), and \(T\cap D_c(A)=\gamma(T_B\cap D_n(B))=\emptyset\).
+Finally \(\abs{T}=i\) and \(\abs{K}=k\), so \eqref{eq:crit} holds.
+
+Conversely, let \(c\), \(K\), \(T\) satisfy \eqref{eq:crit}.
+Let \(\alpha\) fix \(1\) and \(2\) and map \(K\) onto the last \(\abs{K}\) rows; this is possible because \(\abs{K}\le b\le n-2\).
+Let \(\beta\) exchange the columns \(c\) and \(n\) (the identity if \(c=n\)), and let \(\gamma\) be the identity.
+Put \(B=\theta(A)\).
+The array \(B\) is a partial Latin square, because isotopisms preserve this property.
+Both \(\alpha\) (which fixes \(1\) and \(2\)) and \(\beta\) (which fixes every column \(c'\le b\)) keep the set \(F\) of the proof of Lemma~\ref{lem:rigid}, so \(B\in\PLS(2,b;n)\).
+By Lemma~\ref{lem:carry}, each of the last \(\abs{K}\) rows of \(B\) contains \(T\), and \(D_n(B)=D_c(A)\) is disjoint from \(T\).
+So \(B\) is bad with \(i=\abs{T}\) and \(k=\abs{K}\), and \(A=\theta^{-1}(B)\in\Gamma_b\).
+\end{proof}
+
+Only the first direction of Lemma~\ref{lem:crit} is used in the proof of Theorem~\ref{thm:main}.
+The converse is used by one of the two programs in Section~\ref{sec:computer}.
+
+\begin{corollary}\label{cor:mu}
+For \(A\in\PLS(2,b;n)\) define
+\[
+\mu(A)=\max_{\emptyset\ne K\subseteq\{3,\dots,n\}}\Bigl(\abs{K}+\Bigl\lvert\bigcap_{r\in K}E_r(A)\Bigr\rvert\Bigr),
+\]
+the largest value of the number of chosen rows plus the number of symbols common to all of them.
+If \(b+2\le n\le 2b+1\) and \(A\in\Gamma_b\), then \(\mu(A)\ge n-1\).
+\end{corollary}
+
+\begin{proof}
+Take \(c\), \(K\), \(T\) as in the first direction of Lemma~\ref{lem:crit}.
+The set \(K\) is nonempty, because \(\abs{K}\ge b+j-\abs{T}\ge j\ge1\) (using \(\abs{T}\le b\)).
+The set \(T\) lies in the intersection of the row sets \(E_r(A)\), \(r\in K\).
+Hence \(\mu(A)\ge\abs{K}+\abs{T}\ge b+j=n-1\).
+\end{proof}
+
+Corollary~\ref{cor:mu} ignores the column pairs and the upper bounds in \eqref{eq:crit}, so \(\mu(A)\ge n-1\) does not by itself imply \(A\in\Gamma_b\).
+We use it only in the direction stated: \(\mu(A)<n-1\) excludes \(A\in\Gamma_b\).
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:squares}
+
+Reading the arrays \eqref{eq:WV}, the sets of symbols in rows \(3,\dots,n\) and in columns \(b+1,\dots,n\) are as follows.
+Once Lemma~\ref{lem:member} is proved, these are the row sets and column pairs of Definition~\ref{def:EsDs}.
+\begin{align}
+W&:\quad E_3=\{1,4,5\},\ E_4=\{1,2,3\},\ E_5=\{2,5,6\},\ E_6=\{3,4,6\},\notag\\
+&\phantom{:}\quad D_4=\{2,4\},\ D_5=\{3,5\},\ D_6=\{1,6\};\label{eq:Wsets}\\
+V&:\quad E_3=\{1,4,5,6\},\ E_4=\{1,2,3,4\},\ E_5=\{1,2,5,7\},\notag\\
+&\phantom{:}\quad E_6=\{3,5,6,7\},\ E_7=\{2,4,6,7\},\notag\\
+&\phantom{:}\quad D_5=\{2,5\},\ D_6=\{4,6\},\ D_7=\{1,7\}.\label{eq:Vsets}
+\end{align}
+
+\begin{lemma}\label{lem:member}
+\(W\in\PLS(2,3;6)\) and \(V\in\PLS(2,4;7)\).
+\end{lemma}
+
+\begin{proof}
+In \(W\) the filled cells are exactly those in rows \(1\)--\(2\) or columns \(1\)--\(3\), and in \(V\) exactly those in rows \(1\)--\(2\) or columns \(1\)--\(4\).
+In \(W\), rows \(1\) and \(2\) and columns \(1\)--\(3\) are permutations of \([6]\); in \(V\), rows \(1\) and \(2\) and columns \(1\)--\(4\) are permutations of \([7]\).
+Every other row has \(b\) filled cells and every other column has \(2\), and each set in \eqref{eq:Wsets} and \eqref{eq:Vsets} has \(b\), respectively \(2\), elements.
+So no row or column repeats a symbol.
+\end{proof}
+
+\begin{lemma}\label{lem:fill}
+Let \(A\in\PLS(2,b;n)\) and let \(L\) be a completion of \(A\).
+Fix a row \(r\ge3\).
+Then the entries of row \(r\) of \(L\) in columns \(b+1,\dots,n\) are an ordering of the symbols of \([n]\setminus E_r(A)\), and the entry in column \(c\) is not in \(D_c(A)\).
+\end{lemma}
+
+\begin{proof}
+Row \(r\) of \(L\) contains every symbol of \([n]\) exactly once, and its first \(b\) cells hold \(E_r(A)\).
+So its other cells hold the symbols of \([n]\setminus E_r(A)\), each once.
+Column \(c\) of \(L\) holds the symbols of \(D_c(A)\) in rows \(1\) and \(2\), so cell \((r,c)\) holds neither.
+\end{proof}
+
+We call such an ordering an \emph{admissible filling} of row \(r\), and write it as a word: \(362\) means \(3\), \(6\), \(2\) in the empty columns from left to right.
+The idea of the next two proofs is that each row has only two or three admissible fillings, and a short case analysis shows that every choice of them repeats a symbol in some column.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Admissible fillings of the rows of \(W\). An ordering is excluded by the first empty column whose column pair contains its entry there.}\label{tab:W}
+\begin{tabular}{@{}c c >{\raggedright\arraybackslash}p{5.2cm} c@{}}
+\toprule
+Row & Missing & Excluded orderings (excluding column) & Admissible\\
+\midrule
+3 & 2, 3, 6 & 236, 263 (4); 326 (6); 632 (5) & 362, 623\\
+4 & 4, 5, 6 & 456, 465 (4); 546 (6); 654 (5) & 564, 645\\
+5 & 1, 3, 4 & 413, 431 (4); 134 (5); 341 (6) & 143, 314\\
+6 & 1, 2, 5 & 215, 251 (4); 152 (5); 521 (6) & 125, 512\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:Wnot}
+\(W\) is not completable.
+\end{lemma}
+
+\begin{proof}
+Suppose \(L\) is a completion of \(W\).
+By Lemma~\ref{lem:fill} and the column pairs \eqref{eq:Wsets}, each of the rows \(3\)--\(6\) of \(L\) carries one of the two admissible fillings listed in Table~\ref{tab:W}.
+Column \(4\) of \(L\) is Latin, so the first letters of the four chosen fillings are pairwise different.
+
+\emph{Case 1: row \(3\) is \(362\).}
+Column \(4\) holds \(3\) in row \(3\), so row \(5\) is not \(314\); it is \(143\).
+Then column \(4\) holds \(1\) in row \(5\), so row \(6\) is not \(125\); it is \(512\).
+Then column \(4\) holds \(5\) in row \(6\), so row \(4\) is not \(564\); it is \(645\).
+Now column \(5\) holds \(4\) in row \(4\) and \(4\) in row \(5\), a contradiction.
+
+\emph{Case 2: row \(3\) is \(623\).}
+Column \(4\) holds \(6\) in row \(3\), so row \(4\) is not \(645\); it is \(564\).
+Then column \(4\) holds \(5\) in row \(4\), so row \(6\) is not \(512\); it is \(125\).
+Then column \(4\) holds \(1\) in row \(6\), so row \(5\) is not \(143\); it is \(314\).
+Now column \(5\) holds \(2\) in row \(3\) and \(2\) in row \(6\), a contradiction.
+
+Both cases are impossible, so \(L\) does not exist.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Admissible fillings of the rows of \(V\), with the same convention as Table~\ref{tab:W}.}\label{tab:V}
+\begin{tabular}{@{}c c >{\raggedright\arraybackslash}p{5.2cm} c@{}}
+\toprule
+Row & Missing & Excluded orderings (excluding column) & Admissible\\
+\midrule
+3 & 2, 3, 7 & 237, 273 (5); 327 (7) & 372, 723, 732\\
+4 & 5, 6, 7 & 567, 576 (5); 765 (6); 657 (7) & 675, 756\\
+5 & 3, 4, 6 & 346, 643, 364, 463 (6) & 436, 634\\
+6 & 1, 2, 4 & 214, 241 (5); 142 (6); 421 (7) & 124, 412\\
+7 & 1, 3, 5 & 513, 531 (5); 351 (7) & 135, 153, 315\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:Vnot}
+\(V\) is not completable.
+\end{lemma}
+
+\begin{proof}
+Suppose \(L\) is a completion of \(V\).
+By Lemma~\ref{lem:fill} and the column pairs \eqref{eq:Vsets}, each of the rows \(3\)--\(7\) of \(L\) carries one of the admissible fillings listed in Table~\ref{tab:V}.
+
+Both admissible fillings of row \(5\) have \(3\) in column \(6\).
+Column \(6\) of \(L\) is Latin, so no other row has \(3\) in column \(6\).
+This excludes \(732\) for row \(3\) and \(135\) for row \(7\).
+So row \(3\) is \(372\) or \(723\), and row \(7\) is \(153\) or \(315\).
+
+\emph{Case A: row \(3\) is \(372\).}
+Column \(6\) holds \(7\) in row \(3\), so row \(4\) is not \(675\); it is \(756\).
+Then column \(6\) holds \(5\) in row \(4\), so row \(7\) is not \(153\); it is \(315\).
+Now column \(5\) holds \(3\) in row \(3\) and \(3\) in row \(7\), a contradiction.
+
+\emph{Case B: row \(3\) is \(723\).}
+Column \(6\) holds \(2\) in row \(3\), so row \(6\) is not \(124\); it is \(412\).
+Then column \(6\) holds \(1\) in row \(6\), so row \(7\) is not \(315\); it is \(153\).
+Now column \(7\) holds \(3\) in row \(3\) and \(3\) in row \(7\), a contradiction.
+
+Both cases are impossible, so \(L\) does not exist.
+\end{proof}
+
+\begin{lemma}\label{lem:Wmu}
+\(\mu(W)=4\). Hence \(W\notin\Gamma_3\).
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:Wsets}, the rows among \(3\)--\(6\) that contain the symbols \(1,2,3,4,5,6\) are, in this order,
+\[
+\{3,4\},\ \{4,5\},\ \{4,6\},\ \{3,6\},\ \{3,5\},\ \{5,6\}.
+\]
+These are the six different pairs of rows, and every symbol lies in exactly two rows.
+So any two row sets share exactly one symbol, and no symbol lies in three row sets.
+For a nonempty set \(K\) of rows, the quantity in the definition of \(\mu\) is therefore \(1+3=4\) if \(\abs{K}=1\), \(2+1=3\) if \(\abs{K}=2\), \(3+0=3\) if \(\abs{K}=3\), and \(4+0=4\) if \(\abs{K}=4\).
+So \(\mu(W)=4<5=n-1\).
+Since \(b=3\) and \(n=6\) satisfy \(b+2\le n\le 2b+1\), Corollary~\ref{cor:mu} gives \(W\notin\Gamma_3\).
+\end{proof}
+
+\begin{lemma}\label{lem:Vmu}
+\(\mu(V)=5\). Hence \(V\notin\Gamma_4\).
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:Vsets}, the rows among \(3\)--\(7\) that contain the symbols \(1,\dots,7\) are, in this order,
+\[
+\{3,4,5\},\ \{4,5,7\},\ \{4,6\},\ \{3,4,7\},\ \{3,5,6\},\ \{3,6,7\},\ \{5,6,7\}.
+\]
+Three facts follow.
+(a) No symbol lies in four rows.
+(b) The six symbols other than \(3\) lie in six different triples of rows, so three rows share at most one symbol.
+(c) Two rows share at most two symbols: rows \(4\) and \(6\) are listed together only under symbol \(3\), and each of the other nine pairs of rows is listed together under exactly two symbols (rows \(3,4\) under \(1,4\); rows \(3,5\) under \(1,5\); rows \(3,6\) under \(5,6\); rows \(3,7\) under \(4,6\); rows \(4,5\) under \(1,2\); rows \(4,7\) under \(2,4\); rows \(5,6\) under \(5,7\); rows \(5,7\) under \(2,7\); rows \(6,7\) under \(6,7\)).
+For a nonempty set \(K\) of rows, the quantity in the definition of \(\mu\) is therefore \(1+4=5\) if \(\abs{K}=1\), at most \(2+2=4\) if \(\abs{K}=2\) by (c), at most \(3+1=4\) if \(\abs{K}=3\) by (b), and \(\abs{K}+0\le5\) if \(\abs{K}\in\{4,5\}\) by (a).
+So \(\mu(V)=5<6=n-1\).
+Since \(b=4\) and \(n=7\) satisfy \(b+2\le n\le 2b+1\), Corollary~\ref{cor:mu} gives \(V\notin\Gamma_4\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Part~(1) is Lemma~\ref{lem:member}.
+Part~(2) is Lemmas~\ref{lem:Wnot} and~\ref{lem:Vnot}, which use Lemma~\ref{lem:fill}.
+Part~(3) is Lemmas~\ref{lem:Wmu} and~\ref{lem:Vmu}, which use Corollary~\ref{cor:mu} and, through it, Lemmas~\ref{lem:rigid}--\ref{lem:crit}.
+For the last sentence, take \(A=W\) with \((b,n)=(3,6)\) and \(A=V\) with \((b,n)=(4,7)\).
+Each is a member of \(\PLS(2,b;n)\) that cannot be completed and does not lie in \(\Gamma_b\).
+\end{proof}
+
+\section{Further remarks}\label{sec:more}
+
+Nothing in this section is used in the proof of Theorem~\ref{thm:main}.
+
+\begin{proposition}[{\cite[p.~197]{KM}}]\label{prop:ifhalf}
+Members of \(\Gamma_b\) cannot be completed.
+\end{proposition}
+
+\begin{proof}
+This is the source's argument, written in our notation.
+Isotopisms preserve completability, so it suffices to treat a bad array \(A\) with data \(i\), \(k\), \(T\).
+Suppose \(L\) is a completion of \(A\).
+The rows \(r=n-k+1,\dots,n\) are at least \(3\), because \(k\le b\le n-2\).
+The cells \((r,n)\) of \(L\) in these rows hold \(k\) different symbols.
+None of them is in \(T\), because row \(r\) already contains \(T\).
+None of them is in \(D_n(A)\), because column \(n\) already contains it.
+Since \(T\) and \(D_n(A)\) are disjoint, at most \(n-i-2\) symbols are available, so \(k\le n-i-2\).
+This contradicts \(k\ge b+j-i=n-1-i\).
+\end{proof}
+
+\begin{remark}\label{rem:column}
+In a bad array the obstruction lies in a single column.
+In \(W\) and \(V\), by contrast, every empty column can be filled on its own while respecting the row sets.
+For example, the rows \(3\)--\(6\) of \(W\) can receive \(3,6,1,5\) in column \(4\), or \(2,6,4,1\) in column \(5\), or \(2,4,3,5\) in column \(6\).
+The rows \(3\)--\(7\) of \(V\) can receive \(3,7,6,4,1\) in column \(5\), or \(2,7,3,1,5\) in column \(6\), or \(2,5,6,4,3\) in column \(7\).
+So the obstruction in \(W\) and \(V\) comes from the interaction of several columns, as the proofs of Lemmas~\ref{lem:Wnot} and~\ref{lem:Vnot} show.
+\end{remark}
+
+\begin{remark}\label{rem:conj}
+Admitting conjugates in \(\Gamma_b\) would not change Theorem~\ref{thm:main}.
+If \(W\) were an isotope of a conjugate of a bad array \(B\in\PLS(2,3;6)\), then some conjugate of \(W\) would be an isotope of \(B\), because conjugating an isotope gives an isotope of the conjugate with the three permutations reordered.
+That conjugate would then have two rows with \(6\) filled cells and four rows with \(3\), and three columns with \(6\) and three columns with \(2\).
+Among the six conjugates of \(W\), only \(W\) itself has this profile: the transpose has three full rows, and each conjugate that uses the symbol coordinate has \(4\) filled cells in every row or in every column, because every symbol of \(W\) occurs exactly four times.
+The same holds for \(V\) and \(\PLS(2,4;7)\): the transpose has four full rows, and each conjugate that uses the symbol coordinate has \(4\) or \(5\) filled cells in every row or in every column, because every symbol of \(V\) occurs four or five times.
+These profiles are checked by a single program (Section~\ref{sec:computer}).
+\end{remark}
+
+\begin{proposition}\label{prop:counts}
+Among the members of \(\PLS(2,3;n)\) whose first row is \(1,2,\dots,n\):
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\(n\) & squares & not completable & in \(\Gamma_3\) & not completable, not in \(\Gamma_3\)\\
+\midrule
+5 & 1{,}680 & 432 & 432 & 0\\
+6 & 501{,}888 & 12{,}672 & 10{,}368 & 2{,}304\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+This proposition is proved by computer (two independent enumerations, Section~\ref{sec:computer}); its column ``in \(\Gamma_3\)'' also rests on Lemma~\ref{lem:rigid} or~\ref{lem:crit}.
+It adds two facts.
+First, at \((b,n)=(3,5)\) the conjecture holds: every member of \(\PLS(2,3;5)\) becomes one with first row \(1,\dots,5\) after a renaming of the symbols, and neither completability nor membership in \(\Gamma_3\) changes under a renaming.
+Second, at \((b,n)=(3,6)\) the square \(W\) is not an isolated exception: \(2{,}304\) of the \(12{,}672\) non-completable squares with first row \(1,\dots,6\) lie outside \(\Gamma_3\).
+
+\section{Computer and formal verification}\label{sec:computer}
+
+The repository \cite{repo} holds the programs, their archived outputs and the Lean file.
+Its file \file{REPRODUCE.md} gives the exact commands, software versions and expected output.
+
+\emph{Computer.}
+Two independently written programs, \mbox{\file{cert/KM-1.py}} in Python and \mbox{\file{cert/KM-1_x.js}} in Node.js, check parts~(1)--(3) of Theorem~\ref{thm:main} and the counts of Proposition~\ref{prop:counts}.
+They use exact integer and finite-set arithmetic only, and both end with the line \texttt{PASS}.
+For part~(2), the Python program covers all \(6^4=1296\) orderings of the missing symbols in rows \(3\)--\(6\) of \(W\) and all \(6^5=7776\) in rows \(3\)--\(7\) of \(V\); the Node.js program searches column by column instead.
+For part~(3), membership in \(\Gamma_b\) quantifies over all \((n!)^3\) isotopisms.
+Each program reduces it to a finite search with a lemma proved by hand in Section~\ref{sec:iso}, never with the statement being checked.
+The Python program tests the criterion of Lemma~\ref{lem:crit}.
+The Node.js program applies Definition~\ref{def:bad} after every ordering of rows \(3,\dots,n\) and every choice of the empty column placed last, which suffices by Lemmas~\ref{lem:rigid} and~\ref{lem:carry}.
+The two programs agree on the number of members of \(\Gamma_3\) among all squares of Proposition~\ref{prop:counts}.
+A few further statements are checked by at most one of the two programs, some also by a separate replay script in the repository; the proof of Theorem~\ref{thm:main} does not rely on these checks.
+They are the checks of the examples of \cite{KM} and of the case \(b=2\) mentioned after Remark~\ref{rem:reading}, Remarks~\ref{rem:column} and~\ref{rem:conj}, Tables~\ref{tab:W} and~\ref{tab:V} with the values \(\mu(W)=4\) and \(\mu(V)=5\) (all proved by hand in Section~\ref{sec:squares}), and the reading of the inequalities of Definition~\ref{def:bad} from the glyph names in the fonts embedded in the PDF of \cite{KM}.
+
+\emph{Lean.}
+The file \file{lean/Pipeline/KuhlMcGinn/Main.lean} proves in Lean~4 with Mathlib \cite{Lean4,Mathlib} that \(W\) and \(V\) have the filled cells of \(\PLS(2,3;6)\) and \(\PLS(2,4;7)\), that no symbol is repeated in a row or column, and that neither has a completion.
+Here ``no completion'' is stated as: no map from cells to symbols agrees with the filled cells and is injective along every row and every column.
+This is parts~(1) and~(2) of Theorem~\ref{thm:main}.
+The proofs are exhaustive checks by the Lean kernel (\texttt{decide +kernel}); there is no \texttt{sorry}, and only the standard axioms are used.
+A positive control shows that a completable square of the same shape does have a completion under the same definitions.
+Part~(3), Section~\ref{sec:iso}, Definition~\ref{def:bad}, the set \(\Gamma_b\) and Section~\ref{sec:more} are not formalized; part~(3) rests on the hand proofs and the two programs.
+The match between the Lean statements and the definitions of Section~\ref{sec:defs} is checked by reading the file, which is short.
+
+\bibliographystyle{amsplain}
+\begin{thebibliography}{11}
+
+\bibitem{ABB}
+P.~Adams, D.~Bryant and M.~Buchanan, \emph{Completing partial {L}atin squares with two filled rows and two filled columns}, Electron. J. Combin. \textbf{15} (2008), no.~1, \#R56, \url{https://doi.org/10.37236/780}.
+
+\bibitem{Buc}
+M.~Buchanan, \emph{Embedding, existence and completion problems for {L}atin squares}, PhD thesis, University of Queensland, 2007.
+
+\bibitem{CG}
+C.~J. Casselgren and H.~G\"oransson, \emph{Completing partial {L}atin squares with two filled rows and three filled columns}, preprint, 2020, \url{https://arxiv.org/abs/2005.08214}.
+
+\bibitem{CGj}
+C.~J. Casselgren and H.~G\"oransson, \emph{Completing partial {L}atin squares with two filled rows and three filled columns}, J. Comb. \textbf{14} (2023), no.~1, 139--153, \url{https://doi.org/10.4310/joc.2023.v14.n1.a6}. Journal version of \cite{CG}; only its abstract was consulted.
+
+\bibitem{Gor}
+H.~G\"oransson, \emph{Completing partial {L}atin squares with 2 filled rows and 3 filled columns}, Bachelor thesis, Link\"oping University, LiTH-MAT-EX-{}-2019/12-{}-SE, 2020, \url{https://liu.diva-portal.org/smash/get/diva2:1384908/FULLTEXT01.pdf}.
+
+\bibitem{Kslides}
+J.~Kuhl, \emph{Completing some partial {L}atin squares}, slides of a talk at the Fourth Mile High Conference on Nonassociative Mathematics, University of Denver, 2017-07-29 to 2017-08-05, \url{https://www.cs.du.edu/~petr/milehigh/2017/kuhl.pdf}.
+
+\bibitem{KM}
+J.~Kuhl and D.~McGinn, \emph{On completing partial {L}atin squares with two filled rows and at least two filled columns}, Australas. J. Combin. \textbf{68} (2017), no.~2, 186--201, \url{https://ajc.maths.uq.edu.au/pdf/68/ajc_v68_p186.pdf}.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich, \emph{The {L}ean 4 theorem prover and programming language}, Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci., vol. 12699, Springer, 2021, pp.~625--635, \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+
+\bibitem{Mathlib}
+The mathlib Community, \emph{The {L}ean mathematical library}, Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, pp.~367--381, \url{https://doi.org/10.1145/3372885.3373824}.
+
+\bibitem{repo}
+S.~Sachdeva, \emph{Kuhl--McGinn Conjecture 5.3: certificates, Lean file and write-up}, GitHub repository, 2026, \url{https://github.com/nebulousice/kuhl-mcginn-conjecture-5-3}.
+
+\end{thebibliography}
+\end{document}
