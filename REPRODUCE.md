@@ -104,7 +104,7 @@ PASS lean_check KuhlMcGinn (Lean (version 4.37.0-rc1, ...))
 ```
 
 - `scripts/lean_check.sh` overwrites `lean/Pipeline/KuhlMcGinn/build.log` and `axioms.log` with the new run. Use `git diff` to compare with the archived copies, or `git checkout` to restore them.
-- **Archived run:** [`cert/KM-1_lean.out`](cert/KM-1_lean.out), 283 s. That run was made in the original pipeline repository, where `lake build` builds a shared library with other modules, almost all of it cached. `Main.lean` alone elaborates in about 7 s on the same machine.
+- **Archived run:** [`cert/KM-1_lean.out`](cert/KM-1_lean.out), 283 s. That run was made in the author's original working repository, where `lake build` builds a shared library with other modules, almost all of it cached. `Main.lean` alone elaborates in about 7 s on the same machine.
 - **Why this folder builds on its own.** In the original repository, `Pipeline.lean` imports the Lean files of several results. Here [`lean/Pipeline.lean`](lean/Pipeline.lean) is a new root module that imports only `Pipeline.KuhlMcGinn.Main`, and `Main.lean` imports only `Mathlib.Data.Fintype.Basic`. [`lean/lakefile.toml`](lean/lakefile.toml), [`lean/lake-manifest.json`](lean/lake-manifest.json) and [`lean/lean-toolchain`](lean/lean-toolchain) are unchanged copies of the original project's files, so the toolchain and the Mathlib revision are the same as in the archived run. `Main.lean` is byte-identical to the checked file (sha256 `15adbddbf4775d77c6d76a8053fd12f3f6ed6ce32f73895e694d0e4c8e826e6c`).
 - **Not yet done:** this standalone layout has not itself been built (that needs the Mathlib download). The archived PASS is for the same `Main.lean`, toolchain and Mathlib revision inside the original project.
 - **Regenerating the Lean file:** `python cert/km1_lean_gen.py <path>` writes the file; its sha256 must equal the one above. *Writer's check (not archived):* on 2026-11-27 the regenerated file had exactly this sha256.
@@ -139,7 +139,7 @@ python conj53_small.py
 
 ## 6. The original runner
 
-[`cert/run_cert.sh`](cert/run_cert.sh) is the script that made the archived runs. It clones the original pipeline repository, runs both certificates in the clone, and writes the three `.out` files. It assumes the original layout (`targets/kuhl-mcginn-pls/cert/` and `scripts/lean_check.sh` at the root), so it does **not** work in this standalone layout. It is kept for the record; use sections 1–3 instead.
+[`cert/run_cert.sh`](cert/run_cert.sh) is the script that made the archived runs. It clones the author's original working repository, runs both certificates in the clone, and writes the three `.out` files. It assumes the folder layout of that repository (the certificate files in a project subfolder, and `scripts/lean_check.sh` at the root), so it does **not** work in this standalone layout. It is kept for the record; use sections 1–3 instead.
 
 ## 7. File checksums (sha256)
 

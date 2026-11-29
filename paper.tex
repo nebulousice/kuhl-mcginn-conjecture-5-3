@@ -38,8 +38,7 @@
 \newcommand{\repourl}{https://github.com/nebulousice/kuhl-mcginn-conjecture-5-3}
 
 % ---------------------------------------------------------------------
-% Zenodo DOI. Leave empty until the DOI is assigned; then insert it here,
-% for example \newcommand*{\zenodoDOI}{10.5281/zenodo.1234567}.
+% Zenodo DOI of this paper.
 % When the macro is empty, nothing is printed.
 \newcommand*{\zenodoDOI}{10.5281/zenodo.24614953}
 % ---------------------------------------------------------------------
@@ -47,7 +46,7 @@
 
 \title[Kuhl--McGinn Conjecture 5.3 fails]{Kuhl--McGinn Conjecture~5.3 fails: two non-completable partial Latin squares that are not isotopic to bad arrays}
 \author{Sukhraj Sachdeva}
-\date{2026-11-28\doiline}
+\date{2026-11-28; wording revised 2026-11-29\doiline}
 \keywords{partial Latin square, completion, isotopism, counterexample}
 
 \begin{document}
@@ -56,7 +55,7 @@
 Kuhl and McGinn described a family of non-completable partial Latin squares with two full rows and \(b\) full columns, the bad arrays.
 Their Conjecture~5.3 states that a square of this shape cannot be completed if and only if it is isotopic to a bad array.
 We give two explicit squares, of order \(6\) with \(b=3\) and of order \(7\) with \(b=4\), that cannot be completed and are not isotopic to any bad array.
-So the ``only if'' half of the conjecture fails as stated.
+So Conjecture~5.3 of Kuhl and McGinn is false as stated: its ``only if'' half fails.
 The weaker statement that every such square can be completed when \(n\ge 2b+2\) is not refuted.
 Non-isotopy rests on the fact that an isotopism between two squares of this shape maps the set of the two full rows onto itself and the set of the \(b\) full columns onto itself.
 Non-completability is formalized in Lean~4 with Mathlib; non-isotopy to bad arrays is proved by hand and checked by two independent programs, but not formalized.
@@ -129,7 +128,6 @@ Kuhl and McGinn note this right after the conjecture \cite[p.~197]{KM}.
 Our squares have orders \(6\) and \(7\), while the weak form concerns \(n\ge 8\) for \(b=3\) and \(n\ge 10\) for \(b=4\).
 The weak form is the version restated in all later sources we found: Conjecture~1.1 of Casselgren and G\"oransson \cite{CG} (\(b=3\), \(n\ge8\)), G\"oransson's thesis \cite{Gor}, and the conjecture on slide~65 of Kuhl's 2017 talk \cite{Kslides}.
 The ``if'' half of Conjecture~\ref{conj:KM} is true (Proposition~\ref{prop:ifhalf}), and so is the case \(b=2\) (see below).
-Nothing is claimed for other pairs \((b,n)\), or about what the authors knew.
 
 \subsection{Prior work and credit}
 The conjecture, the family of bad arrays and the proof that bad arrays cannot be completed are due to Kuhl and McGinn \cite{KM}.
@@ -137,7 +135,7 @@ For \(b=2\), Buchanan's thesis \cite{Buc} and Adams, Bryant and Buchanan \cite{A
 For \(b=3\), Casselgren and G\"oransson \cite{CG,CGj} prove the weak form when the \(2\times3\) corner holds three distinct symbols, check all of \(\PLS(2,3;8)\) by computer (see also \cite{Gor}), and reduce the remaining cases to eight families.
 The small non-completable examples printed in \cite{CG} and \cite{Gor} lie in \(\Gamma_3\).
 A literature search on 2026-11-27 found no source that reports a counterexample to Conjecture~\ref{conj:KM} or corrects the family of bad arrays.
-This records what was searched, not a priority claim; the squares are small and easy to find by computer.
+The squares \(W\) and \(V\), the proof of Theorem~\ref{thm:main} and the two certificate programs are by the author, with AI assistance as disclosed in the abstract.
 
 \subsection{How the claims are supported}\label{sec:support}
 \begin{itemize}

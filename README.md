@@ -2,7 +2,7 @@
 
 > **In one line:** Kuhl and McGinn conjectured in 2017 that a partial Latin square with two full rows and $b$ full columns cannot be completed exactly when it is isotopic to one of their "bad arrays". Two explicit squares, of orders 6 and 7, cannot be completed and are not isotopic to any bad array, so the "only if" half of that conjecture fails as stated. **The weaker statement that such squares are always completable once $`n\ge 2b+2`$ is not refuted.**
 >
-> **Paper (Zenodo):** [doi:10.5281/zenodo.24614953](https://doi.org/10.5281/zenodo.24614953), author Sukhraj Sachdeva. The PDF is also in this repository ([`paper.pdf`](paper.pdf); source [`paper.tex`](paper.tex)).
+> **Paper (Zenodo):** [doi:10.5281/zenodo.24614953](https://doi.org/10.5281/zenodo.24614953), author Sukhraj Sachdeva. The PDF is also in this repository, with the wording of its abstract and introduction revised on 2026-11-29 ([`paper.pdf`](paper.pdf); source [`paper.tex`](paper.tex)).
 >
 > **Expert verification required.** Verified so far with: Lean 4 + Mathlib (membership in the class and non-completability of both squares); two independent exact computer certificates (Python and Node.js), rerun from a clean copy of the code; three rounds of AI review (Claude Opus, Claude Fable and Claude Sonnet), ending with two acceptances with zero issues and no major issue.
 >
@@ -44,13 +44,13 @@ So the "only if" half of Conjecture 5.3 (a non-completable square of this shape 
 
 - **The weak form is not refuted.** It is what Kuhl's own 2017 talk, Casselgren–Göransson ([arXiv:2005.08214](https://arxiv.org/abs/2005.08214), Conjecture 1.1 for $b=3$, $`n\ge8`$; journal version J. Comb. 14(1) (2023) 139–153, [doi:10.4310/joc.2023.v14.n1.a6](https://doi.org/10.4310/joc.2023.v14.n1.a6)) and Göransson's thesis state. $W$ and $V$ have orders 6 and 7, below its range ($`n\ge8`$ for $b=3$, $`n\ge10`$ for $b=4$).
 - The "if" half of Conjecture 5.3 is true (the source's own observation), and so is the case $b=2$.
-- Nothing is claimed for other pairs $(b,n)$, or about what the authors knew.
 
 **Credits.**
 - The conjecture, the bad arrays and the proof that bad arrays cannot be completed are due to **J. Kuhl and D. McGinn** (2017).
 - For $b=2$, **M. Buchanan**'s PhD thesis (2007) and **P. Adams, D. Bryant and M. Buchanan** ([Electron. J. Combin. 15 (2008) #R56](https://doi.org/10.37236/780)) established that every such square of order at least 6 is completable; Kuhl and McGinn later gave the full classification (their Theorem 4.1), including the non-completable cases of orders 4 and 5, with a shorter proof that uses no computer search.
 - For $b=3$, **C. J. Casselgren and H. Göransson** prove the weak form when the $`2\times3`$ corner holds three distinct symbols, check all of $`\mathrm{PLS}(2,3;8)`$ by computer, and reduce the remaining cases to eight families.
-- A literature search on 2026-11-27 found no source that reports a counterexample to Conjecture 5.3 or corrects the bad-array family ([`LITERATURE_CHECK.md`](LITERATURE_CHECK.md)). This records what was searched, **not a priority claim**; the squares are small and easy to find by computer.
+- A literature search on 2026-11-27 found no source that reports a counterexample to Conjecture 5.3 or corrects the bad-array family ([`LITERATURE_CHECK.md`](LITERATURE_CHECK.md)).
+- The two squares, the proof and the certificates in this repository: the author, with AI assistance (see the disclosure above).
 
 **Method.**
 1. In a completion, each of the rows $`3,\dots,n`$ must put its missing symbols into the empty columns while avoiding the two symbols already in each empty column. For $W$ and $V$ this leaves two or three possible fillings per row.
@@ -99,7 +99,7 @@ The work was done on 2026-11-27 with AI agents (Claude models by Anthropic), run
 | [`cert/KM-1.py`](cert/KM-1.py), [`cert/KM-1.out`](cert/KM-1.out) | Primary certificate (Python) and its archived output |
 | [`cert/KM-1_x.js`](cert/KM-1_x.js), [`cert/KM-1_x.out`](cert/KM-1_x.out) | Independent certificate (Node.js) and its archived output |
 | [`cert/KM-1_lean.out`](cert/KM-1_lean.out) | Archived Lean check |
-| [`cert/CERT.md`](cert/CERT.md) | The certifier's notes and definitions audit (a working document; it uses internal labels) |
+| [`cert/CERT.md`](cert/CERT.md) | The certification notes and definitions audit (a working document; it uses some labels of the working notes) |
 | [`cert/km1_lean_gen.py`](cert/km1_lean_gen.py), [`cert/run_cert.sh`](cert/run_cert.sh) | Generator of the Lean file; the original runner (works only in the original repository layout) |
 | [`lean/`](lean/) | Standalone Lean project: `Pipeline.lean` imports only `Pipeline/KuhlMcGinn/Main.lean` |
 | [`prover/`](prover/) | Replay script for the hand proof and the glyph-level reader of the source PDF, with archived outputs |
