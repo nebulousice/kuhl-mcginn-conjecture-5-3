@@ -2,7 +2,7 @@
 
 - **Date of the search:** 2026-11-27 (13:20–14:10 UTC), after an earlier search on the same day for the wider problem.
 - **Question:** has anyone reported that Kuhl–McGinn Conjecture 5.3 fails, corrected the family of bad arrays, or restricted the conjecture because of a counterexample?
-- **Answer found:** no. Every later source restates only the **weak form** (every member of $PLS(2,b;n)$ is completable when $n\ge 2b+2$), which this work does **not** refute. This is a statement about our search, not a claim of priority or novelty.
+- **Answer found:** no. Every later source restates only the **weak form** (every member of $PLS(2,b;n)$ is completable when $n\ge 2b+2$), which this work does **not** refute. A repeat search on 2026-12-06 found no earlier report either. To our knowledge W and V are the first published counterexamples to Conjecture 5.3, and we claim priority and credit for them.
 
 ## Timeline
 
@@ -54,4 +54,4 @@ A Linköping Bachelor project supervised by Casselgren ([NSC project 7830](https
 - Kuhl and McGinn posed Conjecture 5.3 in 2017. Every later source we found, including Kuhl's own 2017 talk, restates only the weak form.
 - No source exhibits a non-completable member of $PLS(2,b;n)$ outside $\Gamma_b$ for any $b$. The only printed non-completable examples for $b\ge3$ (Example 5.2 of the source; Figure 1 of Casselgren–Göransson, which is Example 3.1.10 of the thesis) are bad arrays.
 - **The weak form remains open** as far as this work is concerned, and this work must not be described as refuting it.
-- The counterexamples have orders 6 and 7 and are easy to find by computer. Someone may well have noticed them without publishing. We claim no priority.
+- The counterexamples have orders 6 and 7 and are easy to find by computer. Someone may have noticed them without publishing; our priority claim is for the first published counterexamples and their proof.

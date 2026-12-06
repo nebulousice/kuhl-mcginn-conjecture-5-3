@@ -2,7 +2,7 @@
 
 > **In one line:** Kuhl and McGinn conjectured in 2017 that a partial Latin square with two full rows and $b$ full columns cannot be completed exactly when it is isotopic to one of their "bad arrays". Two explicit squares, of orders 6 and 7, cannot be completed and are not isotopic to any bad array, so the "only if" half of that conjecture fails as stated. **The weaker statement that such squares are always completable once $`n\ge 2b+2`$ is not refuted.**
 >
-> **Paper (Zenodo):** [doi:10.5281/zenodo.24614953](https://doi.org/10.5281/zenodo.24614953), author Sukhraj Sachdeva. The PDF is also in this repository, with the wording of its abstract and introduction revised on 2026-11-29 ([`paper.pdf`](paper.pdf); source [`paper.tex`](paper.tex)).
+> **Paper (Zenodo):** [doi:10.5281/zenodo.24614952](https://doi.org/10.5281/zenodo.24614952), author Sukhraj Sachdeva. The PDF is also in this repository, with the wording of its abstract and introduction revised on 2026-11-29 ([`paper.pdf`](paper.pdf); source [`paper.tex`](paper.tex)).
 >
 > **Expert verification required.** Verified so far with: Lean 4 + Mathlib (membership in the class and non-completability of both squares); two independent exact computer certificates (Python and Node.js), rerun from a clean copy of the code; three rounds of AI review (Claude Opus, Claude Fable and Claude Sonnet), ending with two acceptances with zero issues and no major issue.
 >
